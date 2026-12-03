@@ -1,0 +1,23 @@
+﻿@page
+@model wt_lab12_12auth_validation_vashamirskaya.Pages.BankAccounts.DetailsModel
+@{
+    ViewData["Title"] = "Детали счёта";
+}
+
+<div class="container mt-4">
+    <h1>Детали счёта</h1>
+
+    @if (Model.Account != null)
+    {
+        <div class="card shadow-sm rounded-3 mt-3" style="max-width: 500px;">
+            <div class="card-body">
+                <p><strong>ID:</strong> @Model.Account.Id</p>
+                <p><strong>Владелец:</strong> @Model.Account.OwnerName</p>
+                <p><strong>Тип счёта:</strong> @Model.Account.AccountType</p>
+                <p><strong>Баланс:</strong> @Model.Account.Balance.ToString("N2") BYN</p>
+
+                <a asp-page="./Index" class="btn btn-secondary mt-3">Назад к списку</a>
+            </div>
+        </div>
+    }
+</div>
